@@ -24,7 +24,6 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import OnelapConfigEntry
-from .const import KNOTS_TO_KMPH
 from .coordinator import OnelapDataUpdateCoordinator, OnelapDevice
 from .entity import OnelapEntity
 
@@ -38,7 +37,7 @@ def _speed_kmph(device: OnelapDevice) -> float | None:
     pos = device.position or {}
     speed = pos.get("speed")
     if isinstance(speed, (int, float)):
-        return round(speed * KNOTS_TO_KMPH, 1)
+        return round(speed, 1)  # the feed is already km/h
     return None
 
 

@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import OnelapConfigEntry
-from .const import ATTR_TRACKING_ID, KNOTS_TO_KMPH
+from .const import ATTR_TRACKING_ID
 from .coordinator import OnelapDataUpdateCoordinator
 from .entity import OnelapEntity
 
@@ -84,9 +84,9 @@ class OnelapDeviceTracker(OnelapEntity, TrackerEntity):
             attrs["last_update"] = device.last_update
 
         pos = device.position or {}
-        speed_knots = pos.get("speed")
-        if isinstance(speed_knots, (int, float)):
-            attrs["speed_kmph"] = round(speed_knots * KNOTS_TO_KMPH, 1)
+        speed = pos.get("speed")
+        if isinstance(speed, (int, float)):
+            attrs["speed_kmph"] = round(speed, 1)
         course = pos.get("course")
         if isinstance(course, (int, float)):
             attrs["course"] = course

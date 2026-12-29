@@ -13,7 +13,8 @@ Discovered endpoints (base ``https://web.onelap.in``)::
     GET /api/positions/latest/public?trackingId=<tid>&deviceId=<id>
         -> { latitude, longitude, speed, course, fixTime, attributes{...}, ... }
 
-The ``speed`` field follows the Traccar convention (knots); callers convert.
+The ``speed`` field is already km/h (checked against odometer and GPS), unlike
+stock Traccar, which uses knots.
 """
 
 from __future__ import annotations

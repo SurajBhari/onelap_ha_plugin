@@ -17,7 +17,4 @@ DEFAULT_UPDATE_INTERVAL = timedelta(seconds=DEFAULT_SCAN_INTERVAL)
 
 MANUFACTURER = "Onelap Telematics"
 
-# Knots -> km/h (Traccar stores speed in knots).
-KNOTS_TO_KMPH = 1.852
-
 ATTR_TRACKING_ID = "tracking_id"

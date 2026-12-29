@@ -132,8 +132,7 @@ follow: true
 
 ## Notes & limitations
 
-- **Speed** is reported by Onelap in knots and converted to km/h by the
-  integration (`× 1.852`).
+- **Speed** is reported by Onelap in km/h and shown as is.
 - `0, 0` coordinates are treated as "no fix yet" and ignored.
 - This is an unofficial integration built against Onelap's public share API;
   it is not affiliated with or endorsed by Onelap Telematics.
